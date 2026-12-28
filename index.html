@@ -46,6 +46,11 @@ img{max-width:100%;height:auto;display:block}
 .hero{background:var(--green);color:#eef6f1}
 .top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px;flex-wrap:wrap}
 .top a{text-decoration:none;font-weight:600}.top nav{display:flex;gap:clamp(14px,2.5vw,30px)}
+.top nav{margin-left:auto}
+.sw{display:flex;border:1.5px solid #7fa598;border-radius:6px;overflow:hidden}
+.sw button{border:0;background:none;min-width:44px;min-height:42px;padding:0 10px;font-weight:600}.sw button:hover{background:#1d5346}
+.sw button[aria-pressed=true]{background:#eef6f1;color:var(--green)}.sw button:focus-visible{outline-offset:-4px}
+.me{width:130px;border-radius:6px;margin-bottom:26px}
 .top nav a{font-weight:500;padding:8px 0}.top a:hover{text-decoration:underline}
 .intro{padding-block:clamp(28px,5vw,64px) clamp(36px,5vw,60px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px clamp(32px,5vw,72px);align-items:end}
 h1{font-size:clamp(70px,12vw,172px);font-stretch:78%;font-weight:800;line-height:.86;letter-spacing:-.008em;white-space:nowrap}
@@ -148,7 +153,7 @@ footer small{display:block;margin-top:60px;color:#a9c5ba;font-size:14.5px;max-wi
   .demo-in{grid-template-columns:minmax(0,1fr)}.ticket{margin:-14px 14px 0}
 }
 @media (max-width:560px){
-  .top>a{display:none}.top nav{gap:26px}
+  .top>a{display:none}.top{gap:8px}.top nav{gap:13px;margin-left:0}.me{width:112px;margin-bottom:20px}
   .layers{grid-template-columns:repeat(4,auto);justify-content:space-between}
   .layers button{font-size:13.5px;padding-right:4px}.layers button small{display:none}
   .code{font-size:12.5px}
@@ -156,6 +161,7 @@ footer small{display:block;margin-top:60px;color:#a9c5ba;font-size:14.5px;max-wi
   dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}
   .lines li{grid-template-columns:56px 1fr;padding-inline:6px}
 }
+@media (max-width:350px){.ticket{padding-inline:16px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -167,13 +173,14 @@ footer small{display:block;margin-top:60px;color:#a9c5ba;font-size:14.5px;max-wi
     <div class="top">
       <a href="https://github.com/KobaKiria">github.com/KobaKiria</a>
       <nav aria-label="Main"><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+      <div class="sw" role="group" aria-label="Language"><button type="button" data-ui="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-ui="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button></div>
     </div>
     <div class="intro">
-      <h1>Koba Kiria</h1>
+      <div><img class="me" src="assets/koba-kiria.jpg" width="260" height="346" alt="Portrait of Koba Kiria"><h1>Koba Kiria</h1></div>
       <div>
         <p>.NET backend developer in Bavaria, Germany. I spent two years on an online casino platform, working with C#, ASP.NET Core and SQL Server.</p>
         <p>I'm looking for a backend role in Germany.</p>
-        <div class="links"><a class="btn solid" href="Koba_Kiria_CV.pdf">Download CV (PDF)</a><a class="btn" href="mailto:kobakiria123@gmail.com">Email me</a></div>
+        <div class="links"><a class="btn solid" data-cv href="Koba_Kiria_CV.pdf">Download CV (PDF)</a><a class="btn" href="mailto:kobakiria123@gmail.com">Email me</a></div>
       </div>
     </div>
     <section class="demo" aria-labelledby="ord">
@@ -191,7 +198,7 @@ footer small{display:block;margin-top:60px;color:#a9c5ba;font-size:14.5px;max-wi
           <div class="res" id="res">Response will appear here.</div>
         </div>
       </div>
-      <div class="links" style="margin-top:20px"><a href="https://github.com/KobaKiria/RestourantSaas">RestaurantSaaS on GitHub</a><span style="color:#b9d1c8">C#, .NET 8, Clean Architecture, Dapper, FluentValidation. In progress.</span></div>
+      <div class="links" style="margin-top:20px"><a href="https://github.com/KobaKiria/RestaurantSaaS">RestaurantSaaS on GitHub</a><span style="color:#b9d1c8">C# and ASP.NET Core Web API on .NET 8, Clean Architecture, Dapper, SQL Server, FluentValidation, xUnit. In progress.</span></div>
     </section>
   </div>
 </header>
@@ -284,7 +291,7 @@ footer small{display:block;margin-top:60px;color:#a9c5ba;font-size:14.5px;max-wi
 <div class="wrap more"><h3>MEDSOFT</h3><div><p>A desktop app for keeping patient records, split into data access, service and model layers, with its own SQL Server tables and stored procedures.</p><p class="tech" style="margin-top:10px">C#, Windows Forms, SQL Server. <a href="https://github.com/KobaKiria/MEDSOFT">View the code</a></p></div></div>
 
 <div class="wrap" id="cv">
-  <div class="h" style="padding-top:clamp(40px,6vw,80px)"><h2>Curriculum vitae</h2><div class="links" style="margin-top:22px"><a class="btn solid" href="Koba_Kiria_CV.pdf">Download as PDF</a></div></div>
+  <div class="h" style="padding-top:clamp(40px,6vw,80px)"><h2>Curriculum vitae</h2><div class="links" style="margin-top:22px"><a class="btn solid" data-cv href="Koba_Kiria_CV.pdf">Download as PDF</a></div></div>
 
   <section class="cv"><div><h3>Junior Backend Developer (.NET), BetSolutions</h3><p class="when">Tbilisi, remote. January 2024 to October 2025, after an internship from October to December 2023</p></div>
     <ul>
@@ -297,7 +304,7 @@ footer small{display:block;margin-top:60px;color:#a9c5ba;font-size:14.5px;max-wi
     </ul></section>
 
   <section class="cv"><h3>Technical skills</h3>
-    <dl><dt>Backend</dt><dd>C#, .NET, ASP.NET Core, ASP.NET MVC, Web API, REST, LINQ</dd><dt>Databases</dt><dd>MS SQL Server, T-SQL, stored procedures, Dapper, Entity Framework</dd><dt>Frontend</dt><dd>JavaScript, jQuery, AJAX, HTML, CSS</dd><dt>Tools</dt><dd>Git, Azure DevOps, xUnit, pull-request reviews, Scrum</dd><dt>Also</dt><dd>Python, AI APIs (Google Gemini, Whisper), Flutter and Dart (basic)</dd></dl></section>
+    <dl><dt>Backend</dt><dd>C#, .NET 8, ASP.NET Core, ASP.NET MVC, Web API, REST, LINQ</dd><dt>Architecture</dt><dd>Clean Architecture, dependency injection, FluentValidation, AutoMapper, Swagger / OpenAPI</dd><dt>Databases</dt><dd>MS SQL Server, T-SQL, stored procedures, Dapper, Entity Framework</dd><dt>Frontend</dt><dd>JavaScript, jQuery, AJAX, HTML, CSS</dd><dt>Tools</dt><dd>Git, Azure DevOps, xUnit, pull-request reviews, Scrum</dd><dt>Also</dt><dd>Python, AI APIs (Google Gemini, Whisper), Flutter and Dart (basic)</dd></dl></section>
 
   <section class="cv"><h3>Education</h3>
     <ul class="plain"><li><strong>B.Sc. in Applied Arts and Sciences, major Computer Engineering</strong><span>San Diego State University (Georgia campus), Tbilisi, 2019 to 2023</span></li><li><strong>Bachelor of Informatics and Management Systems</strong><span>Georgian Technical University, Tbilisi, 2019 to 2023</span></li><li><strong>Certificates</strong><span>Foundational C# with Microsoft (freeCodeCamp and Microsoft); C# with .NET Core 9 and MS SQL (Udemy)</span></li></ul></section>
@@ -320,14 +327,158 @@ footer small{display:block;margin-top:60px;color:#a9c5ba;font-size:14.5px;max-wi
   <h2>Hiring for .NET? Let's&nbsp;talk.</h2>
   <p>I already live in Germany, so no relocation is needed. I'm open to the EU Blue Card.</p>
   <div class="links"><a class="btn solid mail" href="mailto:kobakiria123@gmail.com">kobakiria123@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/koba-kiria-0478961a3/">LinkedIn</a><a class="btn" href="https://github.com/KobaKiria">GitHub</a></div>
-  <small>This site sets no cookies and does no tracking. It is hosted on GitHub Pages, which logs visitors' IP addresses for security.</small>
+  <small>This site sets no cookies and does no tracking. It is hosted on GitHub Pages, which logs visitors' IP addresses for security. If you switch the language, only your browser remembers the choice.</small>
 </div></footer>
 
 <script>
 'use strict';
 const $ = s => document.querySelector(s), el = (t, p, ...k) => { const n = Object.assign(document.createElement(t), p); n.append(...k); return n; };
 
-/* 1. Order demo: excerpts from github.com/KobaKiria/RestourantSaas */
+/* 0. English is in the page; German comes from this list, looked up by the English text */
+const DE = {
+  "Skip to projects": "Zu den Projekten springen",
+  "Main": "Hauptnavigation",
+  "Language": "Sprache",
+  "Projects": "Projekte",
+  "CV": "Lebenslauf",
+  "Contact": "Kontakt",
+  "Portrait of Koba Kiria": "Porträtfoto von Koba Kiria",
+  ".NET backend developer in Bavaria, Germany. I spent two years on an online casino platform, working with C#, ASP.NET Core and SQL Server.": "Ich entwickle Backends mit .NET und lebe in Bayern. Zwei Jahre lang habe ich mit C#, ASP.NET Core und SQL Server an einer Online-Casino-Plattform gearbeitet.",
+  "I'm looking for a backend role in Germany.": "Ich suche eine Stelle in der Backend-Entwicklung in Deutschland.",
+  "Download CV (PDF)": "Lebenslauf (PDF)",
+  "Email me": "E-Mail schreiben",
+  "Table 7, 2 guests": "Tisch 7, 2 Gäste",
+  "Send order": "Bestellung senden",
+  "Khinkali": "Chinkali",
+  "Khachapuri": "Chatschapuri",
+  "Lemonade": "Limonade",
+  "Fewer Khinkali": "Weniger Chinkali",
+  "More Khinkali": "Mehr Chinkali",
+  "Fewer Khachapuri": "Weniger Chatschapuri",
+  "More Khachapuri": "Mehr Chatschapuri",
+  "Fewer Lemonade": "Weniger Limonade",
+  "More Lemonade": "Mehr Limonade",
+  "Follow an order through my restaurant backend. The C# is from the repository, shortened to fit; the order is simulated in your browser. Try sending an empty cart too.": "Verfolgen Sie eine Bestellung durch mein Restaurant-Backend. Der C#-Code stammt gekürzt aus dem Repository, die Bestellung wird im Browser simuliert. Senden Sie ruhig auch einen leeren Warenkorb.",
+  "Layers of the backend": "Schichten des Backends",
+  "Code of the selected layer": "Code der gewählten Schicht",
+  "Response will appear here.": "Hier erscheint die Antwort.",
+  "Database": "Datenbank",
+  "The controller accepts the request and turns away an empty cart.": "Der Controller nimmt die Anfrage an und weist einen leeren Warenkorb ab.",
+  "The service works out the total from the prices in the database, so nobody can change a price in the browser.": "Der Service berechnet die Summe aus den Preisen in der Datenbank. So kann niemand im Browser einen Preis ändern.",
+  "The repository calls SQL Server through Dapper, with every value as a parameter.": "Das Repository ruft SQL Server über Dapper auf und übergibt jeden Wert als Parameter.",
+  "The stored procedure saves the order and hands its new ID back up.": "Die Stored Procedure speichert die Bestellung und gibt die neue ID zurück.",
+  "Stopped at the controller. The database never hears about it.": "Im Controller gestoppt. Die Datenbank bekommt davon nichts mit.",
+  "RestaurantSaaS on GitHub": "RestaurantSaaS auf GitHub",
+  "C# and ASP.NET Core Web API on .NET 8, Clean Architecture, Dapper, SQL Server, FluentValidation, xUnit. In progress.": "C# und ASP.NET Core Web API auf .NET 8, Clean Architecture, Dapper, SQL Server, FluentValidation, xUnit. In Arbeit.",
+  "More projects, ready to try": "Weitere Projekte zum Ausprobieren",
+  "Each one has something you can press, drag or play.": "Bei jedem gibt es etwas zum Drücken, Ziehen oder Abspielen.",
+  "PNA Auto dealership": "Autohandel PNA Auto",
+  "A website for a used-car dealer in New Jersey who ships vehicles across the USA and to Georgia. Buyers filter the stock; the owner runs everything from an admin panel.": "Eine Website für einen Gebrauchtwagenhandel in New Jersey, der Fahrzeuge in die ganzen USA und nach Georgien liefert. Kunden filtern den Bestand, verwaltet wird alles in einem Adminbereich.",
+  "Rebuilt from ASP.NET MVC 5 on .NET Framework to ASP.NET Core on .NET 10": "Von ASP.NET MVC 5 auf dem .NET Framework zu ASP.NET Core auf .NET 10 neu gebaut",
+  "Data access with Dapper and SQL Server stored procedures": "Datenzugriff mit Dapper und Stored Procedures in SQL Server",
+  "Drag-and-drop photo upload, cookie login, sold-vehicle archive": "Foto-Upload per Drag-and-drop, Login mit Cookies, Archiv für verkaufte Fahrzeuge",
+  "Screens show the new version with sample cars. It is built and waiting to be deployed.": "Die Bilder zeigen die neue Version mit Beispielfahrzeugen. Sie ist fertig und wartet auf die Veröffentlichung.",
+  "View the code": "Code ansehen",
+  "Choose a screen": "Ansicht wählen",
+  "Home": "Startseite",
+  "Vehicle page": "Fahrzeugseite",
+  "Admin: add a car": "Admin: Auto anlegen",
+  "Home page with a list of cars and filters": "Startseite mit Fahrzeugliste und Filtern",
+  "Page of one car with photos, price and specifications": "Seite eines Autos mit Fotos, Preis und technischen Daten",
+  "Admin form for adding a car with photo upload": "Admin-Formular zum Anlegen eines Autos mit Foto-Upload",
+  "A phone app for a crafter who builds portraits from beads. It turns a customer's photo into a pattern, counts every color to buy and tracks each finished row.": "Eine Handy-App für Porträts aus Perlen, entwickelt für den Alltag im Kunsthandwerk. Sie macht aus einem Kundenfoto eine Vorlage, zählt die benötigten Perlen jeder Farbe und merkt sich jede fertige Reihe.",
+  "Pinch-to-zoom patterns of up to 40,000 beads": "Zoombare Vorlagen mit bis zu 40.000 Perlen",
+  "Color matching that gives priority to skin tones and edges": "Farbabgleich mit Vorrang für Hauttöne und Konturen",
+  "Printable A4 pattern sheets, and it works offline": "Druckbare Vorlagen in A4, funktioniert auch offline",
+  "JavaScript, Canvas, service worker, no libraries": "JavaScript, Canvas, Service Worker, ohne Bibliotheken",
+  "Open the app": "App öffnen",
+  "The app itself is in Russian, for its user.": "Die App selbst ist auf Russisch, passend zur Nutzerin.",
+  "Portrait photo of astronaut Eileen Collins": "Porträtfoto der Astronautin Eileen Collins",
+  "The same portrait as a pattern of 5,120 beads": "Dasselbe Porträt als Vorlage aus 5.120 Perlen",
+  "Compare the photo with the bead pattern": "Foto mit der Perlenvorlage vergleichen",
+  "Drag to turn the photo into beads. Photo: NASA.": "Ziehen Sie den Regler, und das Foto wird zu Perlen. Foto: NASA.",
+  "Few videos are ever dubbed into Georgian. This tool takes an English one and gives it Georgian voices and subtitles, keeping the original music and effects.": "Nur wenige Videos werden je auf Georgisch synchronisiert. Dieses Programm gibt einem englischen Video georgische Stimmen und Untertitel und behält Musik und Geräusche des Originals bei.",
+  "Demucs separates voices from music": "Demucs trennt Stimmen und Musik",
+  "Whisper turns speech into timed text": "Whisper macht aus Sprache Text mit Zeitangaben",
+  "SpeechBrain works out who is speaking": "SpeechBrain erkennt, wer gerade spricht",
+  "Gemini translates and directs the emotion": "Gemini übersetzt und gibt die Emotion vor",
+  "Text-to-speech records every character": "Eine Sprachsynthese spricht jede Figur ein",
+  "FFmpeg puts each line back in its place": "FFmpeg setzt jeden Satz wieder an seine Stelle",
+  "Play": "Abspielen",
+  "Pause": "Pause",
+  "Audio language": "Sprache der Tonspur",
+  "English": "Englisch",
+  "Georgian": "Georgisch",
+  "Press play, then switch the language mid-sentence. A 40-second test scene with computer-generated voices.": "Starten Sie die Szene und wechseln Sie mitten im Satz die Sprache. Eine Testszene von 40 Sekunden mit computergenerierten Stimmen.",
+  "An Android party game in 17 languages. The dares are adapted, not just translated: this one asks for a birthday song, and most languages name their own.": "Ein Partyspiel für Android in 17 Sprachen. Die Aufgaben sind angepasst, nicht nur übersetzt: Hier geht es um ein Geburtstagslied, und die meisten Sprachen nennen ihr eigenes.",
+  "The whole layout mirrors for Arabic": "Für Arabisch wird das gesamte Layout gespiegelt",
+  "Consent screen and privacy policy included": "Mit Einwilligungsabfrage und Datenschutzerklärung",
+  "App icon: a flame surrounded by flags": "App-Symbol: eine Flamme, umgeben von Flaggen",
+  "Choose a language": "Sprache wählen",
+  "A desktop app for keeping patient records, split into data access, service and model layers, with its own SQL Server tables and stored procedures.": "Eine Desktop-App für Patientenakten, aufgeteilt in Datenzugriff, Services und Modelle, mit eigenen Tabellen und Stored Procedures in SQL Server.",
+  "Curriculum vitae": "Lebenslauf",
+  "Download as PDF": "Als PDF herunterladen",
+  "Tbilisi, remote. January 2024 to October 2025, after an internship from October to December 2023": "Tiflis, remote. Januar 2024 bis Oktober 2025, davor Praktikum von Oktober bis Dezember 2023",
+  "Migrated parts of several casino websites from ASP.NET MVC to ASP.NET Core, rewriting controllers, business logic and data access": "Teile mehrerer Casino-Websites von ASP.NET MVC auf ASP.NET Core migriert und dabei Controller, Geschäftslogik und Datenzugriff neu geschrieben",
+  "Built a player risk-management module: rules that sort players into risk categories and assign statuses, used by the casino management team": "Ein Modul für das Risikomanagement entwickelt: Regeln ordnen Spieler in Risikokategorien ein und vergeben einen Status, genutzt vom Casino-Management",
+  "Integrated third-party provider APIs to bring slot games and TradingView trading products onto the platform": "APIs externer Anbieter integriert, um Slot-Spiele und Trading-Produkte von TradingView auf die Plattform zu bringen",
+  "Developed new admin-panel features from management requirements, from back end to interface": "Neue Funktionen für den Adminbereich nach Anforderungen des Managements entwickelt, vom Backend bis zur Oberfläche",
+  "Wrote and maintained T-SQL stored procedures; used Dapper and Entity Framework for data access": "Stored Procedures in T-SQL geschrieben und gepflegt, Datenzugriff mit Dapper und Entity Framework",
+  "Worked in Azure DevOps with pull requests reviewed by senior developers, and wrote unit tests with xUnit": "Mit Azure DevOps gearbeitet, mit Pull-Request-Reviews durch erfahrene Entwickler, und Unit-Tests mit xUnit geschrieben",
+  "Technical skills": "Technische Kenntnisse",
+  "Architecture": "Architektur",
+  "Databases": "Datenbanken",
+  "Also": "Außerdem",
+  "Clean Architecture, dependency injection, FluentValidation, AutoMapper, Swagger / OpenAPI": "Clean Architecture, Dependency Injection, FluentValidation, AutoMapper, Swagger / OpenAPI",
+  "MS SQL Server, T-SQL, stored procedures, Dapper, Entity Framework": "MS SQL Server, T-SQL, Stored Procedures, Dapper, Entity Framework",
+  "Git, Azure DevOps, xUnit, pull-request reviews, Scrum": "Git, Azure DevOps, xUnit, Pull-Request-Reviews, Scrum",
+  "Python, AI APIs (Google Gemini, Whisper), Flutter and Dart (basic)": "Python, KI-APIs (Google Gemini, Whisper), Flutter und Dart (Grundkenntnisse)",
+  "Education": "Ausbildung",
+  "B.Sc. in Applied Arts and Sciences, major Computer Engineering": "B.Sc. in Applied Arts and Sciences, Schwerpunkt Computer Engineering",
+  "San Diego State University (Georgia campus), Tbilisi, 2019 to 2023": "San Diego State University (Campus Georgien), Tiflis, 2019 bis 2023",
+  "Bachelor of Informatics and Management Systems": "Bachelor in Informatik und Managementsystemen",
+  "Georgian Technical University, Tbilisi, 2019 to 2023": "Georgische Technische Universität, Tiflis, 2019 bis 2023",
+  "Certificates": "Zertifikate",
+  "Foundational C# with Microsoft (freeCodeCamp and Microsoft); C# with .NET Core 9 and MS SQL (Udemy)": "Foundational C# with Microsoft (freeCodeCamp und Microsoft); C# mit .NET Core 9 und MS SQL (Udemy)",
+  "Languages": "Sprachen",
+  "Native": "Muttersprache",
+  "C1, fluent; I taught it professionally": "C1, fließend; ich habe es beruflich unterrichtet",
+  "German": "Deutsch",
+  "A2, working on B1, with daily use in a German family": "A2, B1 in Vorbereitung, täglich in einer deutschen Familie im Gebrauch",
+  "Other experience": "Weitere Erfahrung",
+  "Au pair": "Au-pair",
+  ", host family in Bavaria": ", Gastfamilie in Bayern",
+  "Since October 2026. Daily life in German, childcare and family support": "Seit Oktober 2026. Alltag auf Deutsch, Kinderbetreuung und Unterstützung der Familie",
+  "Recruiter and English teacher": "Recruiting und Englischunterricht",
+  "2024 to 2026. Hired and trained instructors; prepared students for TOEFL and IELTS": "2024 bis 2026. Lehrkräfte eingestellt und eingearbeitet, Lernende auf TOEFL und IELTS vorbereitet",
+  "Youth camp leader": "Leitung von Jugendcamps",
+  ", Youth Agency, Georgia": ", Jugendagentur, Georgien",
+  "Summers 2023 to 2025. Led teams of up to 20 participants": "Sommer 2023 bis 2025. Teams mit bis zu 20 Teilnehmenden geleitet",
+  "Live support specialist": "Live-Support",
+  ", earlier game presenter, Evolution, Tbilisi": ", davor Moderation von Live-Spielen, Evolution, Tiflis",
+  "2020 to 2023. Handled incidents between operators, service managers and technical teams": "2020 bis 2023. Störungen zwischen Betreibern, Service-Management und Technik koordiniert",
+  "Recruiter, trainer and website manager": "Recruiting, Schulung und Website-Betreuung",
+  "2018 to 2021. Ran several sports websites; hired and trained writers": "2018 bis 2021. Mehrere Sport-Websites betreut, Redaktionsmitglieder eingestellt und geschult",
+  "Hiring for .NET? Let's talk.": "Sie suchen Verstärkung für .NET? Schreiben Sie mir.",
+  "I already live in Germany, so no relocation is needed. I'm open to the EU Blue Card.": "Ich lebe bereits in Deutschland, ein Umzug aus dem Ausland ist also nicht nötig. Die Blaue Karte EU kommt für mich infrage.",
+  "This site sets no cookies and does no tracking. It is hosted on GitHub Pages, which logs visitors' IP addresses for security. If you switch the language, only your browser remembers the choice.": "Diese Website setzt keine Cookies und trackt nicht. Sie liegt bei GitHub Pages; dort werden IP-Adressen aus Sicherheitsgründen protokolliert. Wenn Sie die Sprache wechseln, merkt sich das nur Ihr Browser.",
+  "Koba Kiria, .NET backend developer": "Koba Kiria, Backend-Entwicklung mit .NET"
+};
+let ui = 'en', sayKey = '';
+const orig = new WeakMap(), norm = s => s.replace(/\s+/g, ' ').trim(), tr = s => ui === 'de' && DE[norm(s)] || s;
+function setUi(l) {
+  ui = l; document.documentElement.lang = l; document.title = tr('Koba Kiria, .NET backend developer');
+  const skip = '#code,#say,#card,#langs,#lines,#play,.sw', w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, n => n.parentElement.closest('script,' + skip) ? 2 : 1);
+  while (w.nextNode()) { const n = w.currentNode; if (!norm(n.nodeValue)) continue; if (!orig.has(n)) orig.set(n, n.nodeValue);
+    const o = orig.get(n); n.nodeValue = ui === 'de' && DE[norm(o)] ? o.match(/^\s*/)[0] + DE[norm(o)] + o.match(/\s*$/)[0] : o; }
+  document.querySelectorAll('[aria-label],[alt]').forEach(e => { if (e.closest('.sw button')) return; const a = e.hasAttribute('alt') ? 'alt' : 'aria-label'; e.dataset.en ||= e.getAttribute(a); e.setAttribute(a, tr(e.dataset.en)); });
+  document.querySelectorAll('[data-cv]').forEach(a => a.href = l === 'de' ? 'Koba_Kiria_Lebenslauf.pdf' : 'Koba_Kiria_CV.pdf');
+  document.querySelectorAll('.sw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ui === l)));
+  say(sayKey); label(); if (!L[now].c) show(now); const g = l === 'de' ? 2 : 0; pick(g, $('#langs').children[g]);
+}
+const say = k => $('#say').textContent = tr(sayKey = k);
+
+/* 1. Order demo: excerpts from github.com/KobaKiria/RestaurantSaaS */
 const L = [
  { n: 'API', f: 'OrdersController.cs', say: 'The controller accepts the request and turns away an empty cart.', c:
 `[HttpPost]
@@ -340,14 +491,15 @@ public async Task<IActionResult> CreateOrder([FromBody] CreateOrderDto request)
 
     return Ok(new { success = true, message = "Order created successfully", orderId });
 }` },
- { n: 'Application', f: 'OrderService.cs', say: 'The service packs the items into JSON. It knows the repository only as an interface.', c:
+ { n: 'Application', f: 'OrderService.cs', say: 'The service works out the total from the prices in the database, so nobody can change a price in the browser.', c:
 `public async Task<int> CreateOrderAsync(CreateOrderDto dto)
 {
+    var totalPrice = await CalculateTotalAsync(dto);
     var itemsJson = JsonSerializer.Serialize(dto.Items);
 
     return await <b>_orderRepository.CreateOrderAsync</b>(
         dto.RestaurantId, dto.TableNumber, dto.GuestsCount,
-        dto.TotalPrice, itemsJson);
+        totalPrice, itemsJson);
 }` },
  { n: 'Infrastructure', f: 'OrderRepository.cs', say: 'The repository calls SQL Server through Dapper, with every value as a parameter.', c:
 `using var connection = _connectionFactory.CreateConnection();
@@ -362,7 +514,7 @@ return await connection.ExecuteScalarAsync<int>(
     commandType: CommandType.StoredProcedure);` },
  { n: 'Database', f: 'SQL Server', say: 'The stored procedure saves the order and hands its new ID back up.', c: null }
 ];
-const menu = [['Khinkali', 10], ['Khachapuri', 1], ['Lemonade', 2]];
+const menu = [['Khinkali', 10, 1.5], ['Khachapuri', 1, 15.5], ['Lemonade', 2, 4.5]];
 let run = 0, nextId = 1042;
 const items = $('#items'), layers = $('.layers'), res = $('#res');
 menu.forEach(m => { const o = el('output', { textContent: m[1] }), set = d => { m[1] = Math.min(99, Math.max(0, m[1] + d)); o.textContent = m[1]; if (L[now] && !L[now].c) show(now); };
@@ -373,8 +525,8 @@ let now = 0;
 function show(i, passed = -1) {
   now = i; [...layers.children].forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; b.classList.toggle('passed', k <= passed); });
   const code = $('#code'), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/&lt;(\/?b)>/g, '<$1>');
-  code.innerHTML = esc(L[i].c || `<b>sp_CreateOrder</b>\n    @TableNumber = 7,\n    @GuestsCount = 2,\n    @ItemsJson   = '[\n${cart().map(x => `        { "ProductName": "${x.name}", "Qty": ${x.qty} }`).join(',\n')}\n    ]'`);
-  code.scrollTop = code.scrollLeft = 0; $('#say').textContent = L[i].say;
+  code.innerHTML = esc(L[i].c || `<b>sp_CreateOrder</b>\n    @TableNumber = 7,\n    @GuestsCount = 2,\n    @TotalPrice  = ${(menu.reduce((s, m) => s + m[1] * m[2], 0) * 1.2).toFixed(2)},  -- with 20% service\n    @ItemsJson   = '[\n${cart().map(x => `        { "ProductName": "${tr(x.name)}", "Qty": ${x.qty} }`).join(',\n')}\n    ]'`);
+  code.scrollTop = code.scrollLeft = 0; say(L[i].say);
 }
 L.forEach((l, i) => layers.append(el('button', { type: 'button', role: 'tab', onclick: () => { run++; show(i); $('#send').disabled = false; } }, l.n, el('small', { textContent: l.f }))));
 layers.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const b = layers.children[(now + d + 4) % 4]; b.click(); b.focus(); } });
@@ -382,14 +534,14 @@ $('#send').onclick = async () => {
   const id = ++run, wait = ms => new Promise(r => setTimeout(r, ms)), empty = !cart().length;
   res.className = 'res'; res.textContent = 'POST /api/orders';
   for (let i = 0; i < (empty ? 1 : 4); i++) { show(i, i - 1); await wait(i ? 1300 : 1000); if (id !== run) return; }
-  if (empty) { res.className = 'res bad'; res.textContent = '400 Bad Request  { "success": false, "message": "Cart is empty" }'; $('#say').textContent = 'Stopped at the controller. The database never hears about it.'; }
+  if (empty) { res.className = 'res bad'; res.textContent = '400 Bad Request  { "success": false, "message": "Cart is empty" }'; say('Stopped at the controller. The database never hears about it.'); }
   else { res.className = 'res ok'; res.textContent = `200 OK  { "success": true, "message": "Order created successfully", "orderId": ${nextId++} }`; }
 };
 show(0);
 
 /* 2. Dealership screens */
 const pna = [['Home', 'home', 'Home page with a list of cars and filters'], ['Vehicle page', 'vehicle-details', 'Page of one car with photos, price and specifications'], ['Admin: add a car', 'add-vehicle', 'Admin form for adding a car with photo upload']];
-pna.forEach(([t, f, alt], i) => $('#pnaTabs').append(el('button', { type: 'button', textContent: t, ariaPressed: String(!i), onclick: e => { Object.assign($('#pnaImg'), { src: `assets/pna-${f}.webp`, alt }); [...$('#pnaTabs').children].forEach(b => b.ariaPressed = String(b === e.currentTarget)); } })));
+pna.forEach(([t, f, alt], i) => $('#pnaTabs').append(el('button', { type: 'button', textContent: t, ariaPressed: String(!i), onclick: e => { Object.assign($('#pnaImg'), { src: `assets/pna-${f}.webp`, alt: tr(alt) }); $('#pnaImg').dataset.en = alt; [...$('#pnaTabs').children].forEach(b => b.ariaPressed = String(b === e.currentTarget)); } })));
 
 /* 3. Photo and beads */
 $('#cmp input').oninput = e => $('#cmp').style.setProperty('--x', e.target.value + '%');
@@ -399,7 +551,7 @@ const S = [[1.2, 'Emma', "You told me you'd be here at eight. It's almost midnig
 const A = { en: $('#aen'), ka: $('#aka') }; let lang = 'en';
 const drawLines = () => $('#lines').replaceChildren(...S.map(s => el('li', {}, el('b', { textContent: s[1] }), el('span', { textContent: lang === 'en' ? s[2] : s[3], lang }))));
 const sync = () => { const t = A[lang].currentTime; let k = -1; S.forEach((s, i) => { if (t >= s[0] - .1) k = i; }); [...$('#lines').children].forEach((n, i) => n.classList.toggle('on', t > 0 && i === k)); };
-const label = () => $('#play').textContent = A[lang].paused ? 'Play' : 'Pause';
+const label = () => $('#play').textContent = tr(A[lang].paused ? 'Play' : 'Pause');
 $('#play').onclick = () => { const a = A[lang]; if (a.paused) { a.play().catch(() => {}); A[lang === 'en' ? 'ka' : 'en'].load(); } else a.pause(); };
 Object.values(A).forEach(a => { a.ontimeupdate = () => a === A[lang] && sync(); a.onplay = a.onpause = label; a.onended = () => { a.currentTime = 0; sync(); label(); }; });
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
@@ -413,7 +565,12 @@ drawLines();
 const G = [["en", "English", "Anna, hop on one foot while singing \"Happy Birthday\"."], ["ka", "ქართული", "Anna, ცალ ფეხზე იხტუნე და თან „დაბადების დღეს გილოცავ“ იმღერე."], ["de", "Deutsch", "Anna, hüpf auf einem Bein und sing dabei „Zum Geburtstag viel Glück“."], ["es", "Español", "Anna, salta en un solo pie mientras cantas «Cumpleaños feliz»."], ["fr", "Français", "Anna, saute à cloche-pied en chantant « Joyeux anniversaire »."], ["it", "Italiano", "Anna, saltella su un piede solo cantando «Tanti auguri a te»."], ["pt", "Português", "Anna, pule num pé só cantando \"Parabéns pra Você\"."], ["ru", "Русский", "Anna, прыгай на одной ноге и пой «Пусть бегут неуклюже…»!"], ["uk", "Українська", "Anna, стрибай на одній нозі й співай «Многая літа»."], ["pl", "Polski", "Anna, skacz na jednej nodze i śpiewaj „Sto lat”."], ["tr", "Türkçe", "Anna, tek ayak üstünde zıplarken “İyi ki doğdun” şarkısını söyle."], ["ar", "العربية", "Anna، اقفز على قدم واحدة وأنت تغني «سنة حلوة يا جميل»."], ["hi", "हिन्दी", "Anna, एक पैर पर कूदते हुए \"हैप्पी बर्थडे टू यू\" गाओ।"], ["id", "Indonesia", "Anna, lompat-lompat pakai satu kaki sambil nyanyi \"Selamat Ulang Tahun\"."], ["vi", "Tiếng Việt", "Anna, vừa nhảy lò cò một chân vừa hát \"Happy Birthday to you\"."], ["ko", "한국어", "Anna, 한 발로 깡충깡충 뛰면서 \"생일 축하합니다\" 노래를 불러."], ["ja", "日本語", "Anna、片足でケンケンしながら「ハッピーバースデートゥーユー」を歌って。"]];
 G.forEach(([c, name, text], i) => $('#langs').append(el('button', { type: 'button', textContent: name, lang: c, ariaPressed: String(!i), onclick: e => pick(i, e.currentTarget) })));
 function pick(i, b) { const [c, name, text] = G[i], q = $('#card'); q.lang = c; q.dir = c === 'ar' ? 'rtl' : 'ltr'; q.children[0].textContent = name; q.children[1].textContent = text; [...$('#langs').children].forEach(x => x.ariaPressed = String(x === b)); }
-pick(0, $('#langs').children[0]);
+
+/* 6. Language: ?lang= in the link, then the visitor's earlier choice, then the browser's language */
+document.querySelectorAll('.sw button').forEach(b => b.onclick = () => { setUi(b.dataset.ui); try { localStorage.lang = ui; } catch {} const u = new URL(location); if (u.searchParams.has('lang')) { u.searchParams.set('lang', ui); history.replaceState(null, '', u); } });
+let saved; try { saved = localStorage.lang; } catch {}
+const want = new URLSearchParams(location.search).get('lang') || saved || navigator.language;
+setUi(/^de\b/i.test(want) ? 'de' : 'en');
 </script>
 </body>
 </html>
