@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koba Kiria, .NET backend developer</title>
+<meta name="description" content="Koba Kiria is a .NET backend developer in Bavaria, Germany: C#, ASP.NET Core and SQL Server. See the projects, try them in the browser and download the CV.">
+<link rel="canonical" href="https://kobakiria.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kobakiria.github.io/">
+<meta property="og:title" content="Koba Kiria, .NET backend developer">
+<meta property="og:description" content="C#, ASP.NET Core and SQL Server. Projects you can try in the browser, and a CV to download.">
+<meta property="og:image" content="https://kobakiria.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3a31">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Layout idea: a quiet page where every project is a full-width room in its own colours, with something to try inside. */
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/plex.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  color-scheme:light;
+  --paper:#edf2ee; --ink:#12302a; --soft:#4a635c; --line:#c3d0c9; --green:#0f3a31; --saffron:#f5b52e;
+  --display:Bricolage,"Segoe UI",system-ui,sans-serif; --body:Instrument,"Segoe UI",system-ui,sans-serif; --mono:Plex,Consolas,Menlo,monospace;
+  --gut:clamp(18px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 var(--body);color:var(--ink);background:var(--paper);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.025em;text-wrap:balance;margin:0;font-weight:700}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gut)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 16px;z-index:9}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:6px;border:1.5px solid currentColor;font-weight:600;text-decoration:none;background:none;transition:background .15s,color .15s}
+.btn.solid{background:var(--saffron);border-color:var(--saffron);color:#1d1602}
+.btn.solid:hover{background:#ffc954}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Hero */
+.hero{background:var(--green);color:#eef6f1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px;flex-wrap:wrap}
+.top a{text-decoration:none;font-weight:600}.top nav{display:flex;gap:clamp(14px,2.5vw,30px)}
+.top nav a{font-weight:500;padding:8px 0}.top a:hover{text-decoration:underline}
+.intro{padding-block:clamp(28px,5vw,64px) clamp(36px,5vw,60px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px clamp(32px,5vw,72px);align-items:end}
+h1{font-size:clamp(70px,12vw,172px);font-stretch:78%;font-weight:800;line-height:.86;letter-spacing:-.008em;white-space:nowrap}
+.intro p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#cfe2da}
+.intro p+p{margin-top:12px}.intro .links{margin-top:24px}
+
+/* Order demo */
+.demo{padding-bottom:clamp(48px,6vw,88px)}
+.demo-in{display:grid;grid-template-columns:300px minmax(0,1fr);background:#0a2a23;border-radius:10px}
+.ticket{background:#fff;color:#1b2b27;padding:22px 22px 24px;margin:-14px 0 24px 24px;position:relative;align-self:start;box-shadow:0 14px 34px rgba(0,0,0,.3);font-family:var(--mono);font-size:14.5px;line-height:1.5}
+.ticket h2{font:600 15px/1.4 var(--mono);letter-spacing:0;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed #91a39c}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.qty{display:flex;align-items:center;gap:2px}
+.qty button{width:40px;height:40px;border:1px solid #b8c6c0;background:#f3f7f5;border-radius:5px;font-size:18px;line-height:1}
+.qty button:hover{background:#e2ebe6}.qty output{width:26px;text-align:center}
+.ticket .btn{width:100%;justify-content:center;margin-top:16px;font-family:var(--body);font-size:16px}
+.trace{padding:26px clamp(18px,2.6vw,34px) 28px;min-width:0}
+.trace>p{color:#b9d1c8;font-size:16px}
+.layers{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 0;border-bottom:1px solid #2c574b}
+.layers button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;padding:10px 8px 12px 0;text-align:left;font-weight:600;color:#9dbbb0;line-height:1.25;transition:color .2s}
+.layers button small{display:block;font:400 12.5px/1.4 var(--mono);margin-top:2px}
+.layers button[aria-selected=true]{color:#fff;border-color:var(--saffron)}
+.layers button.passed{color:#d5e6df}.layers button:hover{color:#fff}
+.code{height:236px;overflow:auto;margin:16px 0 0;font:14px/1.6 var(--mono);color:#dcebe4;white-space:pre;tab-size:4}
+.code b{font-weight:400;color:var(--saffron)}
+.say{min-height:3.2em;margin-top:8px;color:#fff!important}
+.res{font:14px/1.55 var(--mono);margin-top:12px;padding:12px 14px;background:#113f35;border-left:4px solid #4d7a6c;min-height:46px;overflow-wrap:anywhere}
+.res.ok{border-color:#5fd39a}.res.bad{border-color:#ff8f70}
+
+/* Projects */
+.h{padding-block:clamp(56px,8vw,110px) 34px}
+.h h2{font-size:clamp(38px,5.4vw,72px);font-stretch:85%}
+.h p{margin-top:14px;font-size:19px;color:var(--soft)}
+.room{padding-block:clamp(44px,6.5vw,92px);background:var(--bg);color:var(--fg)}
+.room .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,5vw,80px);align-items:center}
+.room.flip .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.room.flip .txt{order:2}
+.room h3{font-size:clamp(32px,3.9vw,54px);font-stretch:85%}
+.txt>*+*{margin-top:16px}
+.tech{font:14px/1.6 var(--mono);opacity:.86}
+.txt ul{padding-left:1.1em;margin-bottom:0}.txt li+li{margin-top:7px}
+.txt .links{margin-top:24px}.room .btn:not(.solid):hover{background:var(--fg);color:var(--bg)}
+.hint{font-size:15px;opacity:.85;margin-top:12px}
+.pna{--bg:#141c30;--fg:#eef1f8}.bead{--bg:#7a1239;--fg:#fff3ee}.dub{--bg:#c9def4;--fg:#11283f}.tod{--bg:#3a1360;--fg:#f8edff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{min-height:44px;padding:8px 14px;border-radius:6px;border:1.5px solid transparent;background:rgba(255,255,255,.1);font-weight:550;font-size:15.5px}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.shot{border-radius:8px;overflow:hidden;aspect-ratio:1200/977;background:#fff}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* photo → beads */
+.cmp{position:relative;max-width:470px;margin-inline:auto;aspect-ratio:4/5;border-radius:8px;overflow:hidden;--x:50%;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%}
+.cmp .over{clip-path:inset(0 0 0 var(--x))}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.cmp i::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a1239' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+.cmp:focus-within{outline:3px solid var(--saffron);outline-offset:3px}
+.cmp+.hint{text-align:center;max-width:none}
+/* dubber */
+.player{background:#fff;border-radius:8px;padding:clamp(18px,2.6vw,30px)}
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.play{min-width:112px;justify-content:center;background:#11283f;color:#fff;border-color:#11283f}
+.play:hover{background:#1f4263!important;color:#fff!important}
+.lang{display:flex;border:1.5px solid #11283f;border-radius:6px;overflow:hidden}
+.lang button{border:0;background:none;min-height:45px;padding:8px 18px;font-weight:600}.lang button[aria-pressed=true]{background:#11283f;color:#fff}
+.lines{list-style:none;padding:0;margin:20px 0 0}
+.lines li{display:grid;grid-template-columns:66px 1fr;gap:12px;padding:8px 10px;border-radius:5px;line-height:1.45;min-height:61px;align-items:start;font-size:16px}
+.lines li+li{margin-top:0}
+.lines b{font-weight:600;color:#47637e}.lines li.on{background:#ffe7ab}.lines li.on b{color:#5b4300}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;padding-left:32px;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;font:14px/1.9 var(--mono)}
+/* game */
+.game{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:24px;align-items:center}
+.game img{border-radius:22%}
+.cardq{background:#fff;color:#2b0b4c;border-radius:12px;padding:24px;min-height:172px;display:flex;flex-direction:column;justify-content:center;font-size:clamp(19px,1.9vw,24px);line-height:1.4;font-weight:600}
+.cardq small{font-size:15px;font-weight:500;color:#6d4b92;margin-bottom:8px}
+.langs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.langs button{min-height:44px;padding:7px 13px;border-radius:6px;border:1.5px solid rgba(255,255,255,.35);background:none;font-size:15.5px}
+.langs button:hover{border-color:#fff}.langs button[aria-pressed=true]{background:#ffb02e;border-color:#ffb02e;color:#2b0b4c;font-weight:600}
+.more{padding-block:44px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px clamp(32px,5vw,80px)}
+.more h3{font-size:30px}
+
+/* CV */
+.cv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px clamp(32px,5vw,80px);padding-block:36px;border-top:1.5px solid var(--ink)}
+.cv h3{font-size:clamp(25px,2.4vw,32px);line-height:1.12}
+.cv .when{color:var(--soft);margin-top:8px}
+.cv ul{margin:0;padding-left:1.1em}.cv li{max-width:64ch}.cv li+li{margin-top:9px}
+.cv ul.plain{list-style:none;padding:0}.cv ul.plain li+li{margin-top:16px}
+.cv ul.plain span{display:block;color:var(--soft)}
+dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:10px 20px}dt{font-weight:650}dd{margin:0}
+footer{background:var(--green);color:#eef6f1;margin-top:clamp(40px,6vw,80px);padding-block:clamp(52px,7vw,100px) 36px}
+footer h2{font-size:clamp(38px,6.4vw,88px);font-stretch:80%;font-weight:800;letter-spacing:-.01em}
+footer p{margin-top:18px;color:#cfe2da;font-size:19px}footer .links{margin-top:28px}
+footer .mail{font-size:18px}
+footer small{display:block;margin-top:60px;color:#a9c5ba;font-size:14.5px;max-width:75ch}
+
+@media (max-width:860px){
+  h1{font-size:min(23.5vw,150px)}
+  .intro,.room .wrap,.room.flip .wrap,.cv,.more{grid-template-columns:minmax(0,1fr)}
+  .room.flip .txt{order:0}.intro{gap:26px}
+  .demo-in{grid-template-columns:minmax(0,1fr)}.ticket{margin:-14px 14px 0}
+}
+@media (max-width:560px){
+  .top>a{display:none}.top nav{gap:26px}
+  .layers{grid-template-columns:repeat(4,auto);justify-content:space-between}
+  .layers button{font-size:13.5px;padding-right:4px}.layers button small{display:none}
+  .code{font-size:12.5px}
+  .game{grid-template-columns:96px minmax(0,1fr);gap:16px}.cardq{padding:18px;min-height:190px}
+  dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}
+  .lines li{grid-template-columns:56px 1fr;padding-inline:6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a href="https://github.com/KobaKiria">github.com/KobaKiria</a>
+      <nav aria-label="Main"><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+    </div>
+    <div class="intro">
+      <h1>Koba Kiria</h1>
+      <div>
+        <p>.NET backend developer in Bavaria, Germany. I spent two years on an online casino platform, working with C#, ASP.NET Core and SQL Server.</p>
+        <p>I'm looking for a backend role in Germany.</p>
+        <div class="links"><a class="btn solid" href="Koba_Kiria_CV.pdf">Download CV (PDF)</a><a class="btn" href="mailto:kobakiria123@gmail.com">Email me</a></div>
+      </div>
+    </div>
+    <section class="demo" aria-labelledby="ord">
+      <div class="demo-in">
+        <div class="ticket">
+          <h2 id="ord">Table 7, 2 guests</h2>
+          <div id="items"></div>
+          <button class="btn solid" type="button" id="send">Send order</button>
+        </div>
+        <div class="trace">
+          <p>Follow an order through my restaurant backend. The C# is from the repository, shortened to fit; the order is simulated in your browser. Try sending an empty cart too.</p>
+          <div class="layers" role="tablist" aria-label="Layers of the backend"></div>
+          <pre class="code" id="code" tabindex="0" role="tabpanel" aria-label="Code of the selected layer"></pre>
+          <p class="say" id="say" aria-live="polite"></p>
+          <div class="res" id="res">Response will appear here.</div>
+        </div>
+      </div>
+      <div class="links" style="margin-top:20px"><a href="https://github.com/KobaKiria/RestourantSaas">RestaurantSaaS on GitHub</a><span style="color:#b9d1c8">C#, .NET 8, Clean Architecture, Dapper, FluentValidation. In progress.</span></div>
+    </section>
+  </div>
+</header>
+
+<main>
+<div class="wrap h" id="projects"><h2>More projects, ready to&nbsp;try</h2><p>Each one has something you can press, drag or play.</p></div>
+
+<section class="room pna" aria-labelledby="p1"><div class="wrap">
+  <div class="txt">
+    <h3 id="p1">PNA Auto dealership</h3>
+    <p>A website for a used-car dealer in New Jersey who ships vehicles across the USA and to Georgia. Buyers filter the stock; the owner runs everything from an admin panel.</p>
+    <ul>
+      <li>Rebuilt from ASP.NET MVC 5 on .NET Framework to ASP.NET Core on .NET 10</li>
+      <li>Data access with Dapper and SQL Server stored procedures</li>
+      <li>Drag-and-drop photo upload, cookie login, sold-vehicle archive</li>
+    </ul>
+    <p class="tech">ASP.NET Core MVC, C#, Dapper, SQL Server, Bootstrap</p>
+    <p class="hint">Screens show the new version with sample cars. It is built and waiting to be deployed.</p>
+    <div class="links"><a class="btn" href="https://github.com/KobaKiria/UncleAuto">View the code</a></div>
+  </div>
+  <div>
+    <div class="tabs" id="pnaTabs" role="group" aria-label="Choose a screen"></div>
+    <div class="shot"><img id="pnaImg" src="assets/pna-home.webp" width="1200" height="977" alt="Home page with a list of cars and filters" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="room bead flip" aria-labelledby="p2"><div class="wrap">
+  <div class="txt">
+    <h3 id="p2">Inga Bisers</h3>
+    <p>A phone app for a crafter who builds portraits from beads. It turns a customer's photo into a pattern, counts every color to buy and tracks each finished row.</p>
+    <ul>
+      <li>Pinch-to-zoom patterns of up to 40,000 beads</li>
+      <li>Color matching that gives priority to skin tones and edges</li>
+      <li>Printable A4 pattern sheets, and it works offline</li>
+    </ul>
+    <p class="tech">JavaScript, Canvas, service worker, no libraries</p>
+    <div class="links"><a class="btn solid" href="https://kobakiria.github.io/portret/">Open the app</a><a class="btn" href="https://github.com/KobaKiria/portret">View the code</a></div>
+    <p class="hint">The app itself is in Russian, for its user.</p>
+  </div>
+  <div>
+    <div class="cmp" id="cmp">
+      <img src="assets/bead-photo.webp" width="640" height="800" alt="Portrait photo of astronaut Eileen Collins" loading="lazy">
+      <img class="over" src="assets/bead-pattern.webp" width="1280" height="1600" alt="The same portrait as a pattern of 5,120 beads" loading="lazy">
+      <i></i><input type="range" min="0" max="100" value="50" aria-label="Compare the photo with the bead pattern">
+    </div>
+    <p class="hint">Drag to turn the photo into beads. Photo: NASA.</p>
+  </div>
+</div></section>
+
+<section class="room dub" aria-labelledby="p3"><div class="wrap">
+  <div class="txt">
+    <h3 id="p3">Georgian Auto-Dubber</h3>
+    <p>Few videos are ever dubbed into Georgian. This tool takes an English one and gives it Georgian voices and subtitles, keeping the original music and effects.</p>
+    <ol class="steps">
+      <li>Demucs separates voices from music</li>
+      <li>Whisper turns speech into timed text</li>
+      <li>SpeechBrain works out who is speaking</li>
+      <li>Gemini translates and directs the emotion</li>
+      <li>Text-to-speech records every character</li>
+      <li>FFmpeg puts each line back in its place</li>
+    </ol>
+    <p class="tech">Python, Whisper, Gemini API, FFmpeg</p>
+  </div>
+  <div class="player">
+    <div class="ctl"><button class="btn play" type="button" id="play">Play</button>
+      <div class="lang" role="group" aria-label="Audio language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="ka" aria-pressed="false">Georgian</button></div></div>
+    <ol class="lines" id="lines"></ol>
+    <p class="hint">Press play, then switch the language mid-sentence. A 40-second test scene with computer-generated voices.</p>
+    <audio id="aen" src="assets/dub-en.mp3" preload="none"></audio><audio id="aka" src="assets/dub-ka.mp3" preload="none"></audio>
+  </div>
+</div></section>
+
+<section class="room tod flip" aria-labelledby="p4"><div class="wrap">
+  <div class="txt">
+    <h3 id="p4">Truth or Dare</h3>
+    <p>An Android party game in 17 languages. The dares are adapted, not just translated: this one asks for a birthday song, and most languages name their own.</p>
+    <ul>
+      <li>The whole layout mirrors for Arabic</li>
+      <li>Consent screen and privacy policy included</li>
+    </ul>
+    <p class="tech">Flutter, Dart, Google Mobile Ads</p>
+  </div>
+  <div class="game">
+    <img src="assets/tod-icon.webp" width="480" height="480" alt="App icon: a flame surrounded by flags" loading="lazy">
+    <div class="cardq" id="card" aria-live="polite"><small></small><span></span></div>
+    <div class="langs" id="langs" role="group" aria-label="Choose a language"></div>
+  </div>
+</div></section>
+
+<div class="wrap more"><h3>MEDSOFT</h3><div><p>A desktop app for keeping patient records, split into data access, service and model layers, with its own SQL Server tables and stored procedures.</p><p class="tech" style="margin-top:10px">C#, Windows Forms, SQL Server. <a href="https://github.com/KobaKiria/MEDSOFT">View the code</a></p></div></div>
+
+<div class="wrap" id="cv">
+  <div class="h" style="padding-top:clamp(40px,6vw,80px)"><h2>Curriculum vitae</h2><div class="links" style="margin-top:22px"><a class="btn solid" href="Koba_Kiria_CV.pdf">Download as PDF</a></div></div>
+
+  <section class="cv"><div><h3>Junior Backend Developer (.NET), BetSolutions</h3><p class="when">Tbilisi, remote. January 2024 to October 2025, after an internship from October to December 2023</p></div>
+    <ul>
+      <li>Migrated parts of several casino websites from ASP.NET MVC to ASP.NET Core, rewriting controllers, business logic and data access</li>
+      <li>Built a player risk-management module: rules that sort players into risk categories and assign statuses, used by the casino management team</li>
+      <li>Integrated third-party provider APIs to bring slot games and TradingView trading products onto the platform</li>
+      <li>Developed new admin-panel features from management requirements, from back end to interface</li>
+      <li>Wrote and maintained T-SQL stored procedures; used Dapper and Entity Framework for data access</li>
+      <li>Worked in Azure DevOps with pull requests reviewed by senior developers, and wrote unit tests with xUnit</li>
+    </ul></section>
+
+  <section class="cv"><h3>Technical skills</h3>
+    <dl><dt>Backend</dt><dd>C#, .NET, ASP.NET Core, ASP.NET MVC, Web API, REST, LINQ</dd><dt>Databases</dt><dd>MS SQL Server, T-SQL, stored procedures, Dapper, Entity Framework</dd><dt>Frontend</dt><dd>JavaScript, jQuery, AJAX, HTML, CSS</dd><dt>Tools</dt><dd>Git, Azure DevOps, xUnit, pull-request reviews, Scrum</dd><dt>Also</dt><dd>Python, AI APIs (Google Gemini, Whisper), Flutter and Dart (basic)</dd></dl></section>
+
+  <section class="cv"><h3>Education</h3>
+    <ul class="plain"><li><strong>B.Sc. in Applied Arts and Sciences, major Computer Engineering</strong><span>San Diego State University (Georgia campus), Tbilisi, 2019 to 2023</span></li><li><strong>Bachelor of Informatics and Management Systems</strong><span>Georgian Technical University, Tbilisi, 2019 to 2023</span></li><li><strong>Certificates</strong><span>Foundational C# with Microsoft (freeCodeCamp and Microsoft); C# with .NET Core 9 and MS SQL (Udemy)</span></li></ul></section>
+
+  <section class="cv"><h3>Languages</h3>
+    <dl><dt>Georgian</dt><dd>Native</dd><dt>English</dt><dd>C1, fluent; I taught it professionally</dd><dt>German</dt><dd>A2, working on B1, with daily use in a German family</dd></dl></section>
+
+  <section class="cv"><h3>Other experience</h3>
+    <ul class="plain">
+      <li><strong>Au pair</strong>, host family in Bavaria<span>Since October 2026. Daily life in German, childcare and family support</span></li>
+      <li><strong>Recruiter and English teacher</strong>, Educational Center Eruditori<span>2024 to 2026. Hired and trained instructors; prepared students for TOEFL and IELTS</span></li>
+      <li><strong>Youth camp leader</strong>, Youth Agency, Georgia<span>Summers 2023 to 2025. Led teams of up to 20 participants</span></li>
+      <li><strong>Live support specialist</strong>, earlier game presenter, Evolution, Tbilisi<span>2020 to 2023. Handled incidents between operators, service managers and technical teams</span></li>
+      <li><strong>Recruiter, trainer and website manager</strong>, Blitz Company<span>2018 to 2021. Ran several sports websites; hired and trained writers</span></li>
+    </ul></section>
+</div>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Hiring for .NET? Let's&nbsp;talk.</h2>
+  <p>I already live in Germany, so no relocation is needed. I'm open to the EU Blue Card.</p>
+  <div class="links"><a class="btn solid mail" href="mailto:kobakiria123@gmail.com">kobakiria123@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/koba-kiria-0478961a3/">LinkedIn</a><a class="btn" href="https://github.com/KobaKiria">GitHub</a></div>
+  <small>This site sets no cookies and does no tracking. It is hosted on GitHub Pages, which logs visitors' IP addresses for security.</small>
+</div></footer>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s), el = (t, p, ...k) => { const n = Object.assign(document.createElement(t), p); n.append(...k); return n; };
+
+/* 1. Order demo: excerpts from github.com/KobaKiria/RestourantSaas */
+const L = [
+ { n: 'API', f: 'OrdersController.cs', say: 'The controller accepts the request and turns away an empty cart.', c:
+`[HttpPost]
+public async Task<IActionResult> CreateOrder([FromBody] CreateOrderDto request)
+{
+    if (request == null || !request.Items.Any())
+        return BadRequest(new { success = false, message = "Cart is empty" });
+
+    var orderId = await <b>_orderService.CreateOrderAsync</b>(request);
+
+    return Ok(new { success = true, message = "Order created successfully", orderId });
+}` },
+ { n: 'Application', f: 'OrderService.cs', say: 'The service packs the items into JSON. It knows the repository only as an interface.', c:
+`public async Task<int> CreateOrderAsync(CreateOrderDto dto)
+{
+    var itemsJson = JsonSerializer.Serialize(dto.Items);
+
+    return await <b>_orderRepository.CreateOrderAsync</b>(
+        dto.RestaurantId, dto.TableNumber, dto.GuestsCount,
+        dto.TotalPrice, itemsJson);
+}` },
+ { n: 'Infrastructure', f: 'OrderRepository.cs', say: 'The repository calls SQL Server through Dapper, with every value as a parameter.', c:
+`using var connection = _connectionFactory.CreateConnection();
+
+var parameters = new DynamicParameters();
+parameters.Add("@TableNumber", tableNumber);
+parameters.Add("@ItemsJson", itemsJson);
+// …
+
+return await connection.ExecuteScalarAsync<int>(
+    <b>"sp_CreateOrder"</b>, parameters,
+    commandType: CommandType.StoredProcedure);` },
+ { n: 'Database', f: 'SQL Server', say: 'The stored procedure saves the order and hands its new ID back up.', c: null }
+];
+const menu = [['Khinkali', 10], ['Khachapuri', 1], ['Lemonade', 2]];
+let run = 0, nextId = 1042;
+const items = $('#items'), layers = $('.layers'), res = $('#res');
+menu.forEach(m => { const o = el('output', { textContent: m[1] }), set = d => { m[1] = Math.min(99, Math.max(0, m[1] + d)); o.textContent = m[1]; if (L[now] && !L[now].c) show(now); };
+  items.append(el('div', { className: 'item' }, el('span', { textContent: m[0] }), el('div', { className: 'qty' },
+    el('button', { type: 'button', textContent: '−', ariaLabel: 'Fewer ' + m[0], onclick: () => set(-1) }), o, el('button', { type: 'button', textContent: '+', ariaLabel: 'More ' + m[0], onclick: () => set(1) })))); });
+const cart = () => menu.filter(m => m[1]).map(m => ({ name: m[0], qty: m[1] }));
+let now = 0;
+function show(i, passed = -1) {
+  now = i; [...layers.children].forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; b.classList.toggle('passed', k <= passed); });
+  const code = $('#code'), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/&lt;(\/?b)>/g, '<$1>');
+  code.innerHTML = esc(L[i].c || `<b>sp_CreateOrder</b>\n    @TableNumber = 7,\n    @GuestsCount = 2,\n    @ItemsJson   = '[\n${cart().map(x => `        { "ProductName": "${x.name}", "Qty": ${x.qty} }`).join(',\n')}\n    ]'`);
+  code.scrollTop = code.scrollLeft = 0; $('#say').textContent = L[i].say;
+}
+L.forEach((l, i) => layers.append(el('button', { type: 'button', role: 'tab', onclick: () => { run++; show(i); $('#send').disabled = false; } }, l.n, el('small', { textContent: l.f }))));
+layers.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const b = layers.children[(now + d + 4) % 4]; b.click(); b.focus(); } });
+$('#send').onclick = async () => {
+  const id = ++run, wait = ms => new Promise(r => setTimeout(r, ms)), empty = !cart().length;
+  res.className = 'res'; res.textContent = 'POST /api/orders';
+  for (let i = 0; i < (empty ? 1 : 4); i++) { show(i, i - 1); await wait(i ? 1300 : 1000); if (id !== run) return; }
+  if (empty) { res.className = 'res bad'; res.textContent = '400 Bad Request  { "success": false, "message": "Cart is empty" }'; $('#say').textContent = 'Stopped at the controller. The database never hears about it.'; }
+  else { res.className = 'res ok'; res.textContent = `200 OK  { "success": true, "message": "Order created successfully", "orderId": ${nextId++} }`; }
+};
+show(0);
+
+/* 2. Dealership screens */
+const pna = [['Home', 'home', 'Home page with a list of cars and filters'], ['Vehicle page', 'vehicle-details', 'Page of one car with photos, price and specifications'], ['Admin: add a car', 'add-vehicle', 'Admin form for adding a car with photo upload']];
+pna.forEach(([t, f, alt], i) => $('#pnaTabs').append(el('button', { type: 'button', textContent: t, ariaPressed: String(!i), onclick: e => { Object.assign($('#pnaImg'), { src: `assets/pna-${f}.webp`, alt }); [...$('#pnaTabs').children].forEach(b => b.ariaPressed = String(b === e.currentTarget)); } })));
+
+/* 3. Photo and beads */
+$('#cmp input').oninput = e => $('#cmp').style.setProperty('--x', e.target.value + '%');
+
+/* 4. Dubbing: both tracks share one timeline */
+const S = [[1.2, 'Emma', "You told me you'd be here at eight. It's almost midnight, Daniel.", 'შენ მითხარი, რომ რვაზე აქ იქნებოდი. თითქმის შუაღამეა, დანიელ.'], [7.3, 'Daniel', "I know. I'm sorry. Something happened at the office.", 'ვიცი. ვწუხვარ. ოფისში რაღაც მოხდა.'], [13.5, 'Emma', 'Something always happens. Do you even remember what day it is today?', 'რაღაც ყოველთვის ხდება. გახსოვს დღეს რა დღეა?'], [19.3, 'Daniel', "Of course I remember. That's why I brought this.", 'რა თქმა უნდა მახსოვს. ამიტომ მოვიტანე ეს.'], [24.1, 'Emma', 'A ring? Daniel... are you serious?', 'ბეჭედი? დანიელ, სერიოზულად ამბობ?'], [28.3, 'Daniel', "I've never been more serious. Emma, will you marry me?", 'ამაზე სერიოზული არასდროს ვყოფილვარ. ემა, ცოლად გამომყვები?'], [33.9, 'Emma', 'Yes. Yes, of course I will!', 'დიახ. დიახ, რა თქმა უნდა, გამოგყვები!']];
+const A = { en: $('#aen'), ka: $('#aka') }; let lang = 'en';
+const drawLines = () => $('#lines').replaceChildren(...S.map(s => el('li', {}, el('b', { textContent: s[1] }), el('span', { textContent: lang === 'en' ? s[2] : s[3], lang }))));
+const sync = () => { const t = A[lang].currentTime; let k = -1; S.forEach((s, i) => { if (t >= s[0] - .1) k = i; }); [...$('#lines').children].forEach((n, i) => n.classList.toggle('on', t > 0 && i === k)); };
+const label = () => $('#play').textContent = A[lang].paused ? 'Play' : 'Pause';
+$('#play').onclick = () => { const a = A[lang]; if (a.paused) { a.play().catch(() => {}); A[lang === 'en' ? 'ka' : 'en'].load(); } else a.pause(); };
+Object.values(A).forEach(a => { a.ontimeupdate = () => a === A[lang] && sync(); a.onplay = a.onpause = label; a.onended = () => { a.currentTime = 0; sync(); label(); }; });
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
+  if (b.dataset.l === lang) return; const o = A[lang], play = !o.paused, t = o.currentTime; o.pause(); lang = b.dataset.l; const n = A[lang];
+  const go = () => { n.currentTime = t; if (play) n.play().catch(() => {}); sync(); }; if (n.readyState) go(); else { n.addEventListener('loadedmetadata', go, { once: true }); n.load(); if (play) n.play().catch(() => {}); }
+  document.querySelectorAll('.lang button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawLines(); sync(); label();
+});
+drawLines();
+
+/* 5. One dare in 17 languages, straight from the game's files */
+const G = [["en", "English", "Anna, hop on one foot while singing \"Happy Birthday\"."], ["ka", "ქართული", "Anna, ცალ ფეხზე იხტუნე და თან „დაბადების დღეს გილოცავ“ იმღერე."], ["de", "Deutsch", "Anna, hüpf auf einem Bein und sing dabei „Zum Geburtstag viel Glück“."], ["es", "Español", "Anna, salta en un solo pie mientras cantas «Cumpleaños feliz»."], ["fr", "Français", "Anna, saute à cloche-pied en chantant « Joyeux anniversaire »."], ["it", "Italiano", "Anna, saltella su un piede solo cantando «Tanti auguri a te»."], ["pt", "Português", "Anna, pule num pé só cantando \"Parabéns pra Você\"."], ["ru", "Русский", "Anna, прыгай на одной ноге и пой «Пусть бегут неуклюже…»!"], ["uk", "Українська", "Anna, стрибай на одній нозі й співай «Многая літа»."], ["pl", "Polski", "Anna, skacz na jednej nodze i śpiewaj „Sto lat”."], ["tr", "Türkçe", "Anna, tek ayak üstünde zıplarken “İyi ki doğdun” şarkısını söyle."], ["ar", "العربية", "Anna، اقفز على قدم واحدة وأنت تغني «سنة حلوة يا جميل»."], ["hi", "हिन्दी", "Anna, एक पैर पर कूदते हुए \"हैप्पी बर्थडे टू यू\" गाओ।"], ["id", "Indonesia", "Anna, lompat-lompat pakai satu kaki sambil nyanyi \"Selamat Ulang Tahun\"."], ["vi", "Tiếng Việt", "Anna, vừa nhảy lò cò một chân vừa hát \"Happy Birthday to you\"."], ["ko", "한국어", "Anna, 한 발로 깡충깡충 뛰면서 \"생일 축하합니다\" 노래를 불러."], ["ja", "日本語", "Anna、片足でケンケンしながら「ハッピーバースデートゥーユー」を歌って。"]];
+G.forEach(([c, name, text], i) => $('#langs').append(el('button', { type: 'button', textContent: name, lang: c, ariaPressed: String(!i), onclick: e => pick(i, e.currentTarget) })));
+function pick(i, b) { const [c, name, text] = G[i], q = $('#card'); q.lang = c; q.dir = c === 'ar' ? 'rtl' : 'ltr'; q.children[0].textContent = name; q.children[1].textContent = text; [...$('#langs').children].forEach(x => x.ariaPressed = String(x === b)); }
+pick(0, $('#langs').children[0]);
+</script>
+</body>
+</html>
