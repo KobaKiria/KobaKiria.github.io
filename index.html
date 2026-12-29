@@ -80,6 +80,9 @@ h1{font-size:clamp(70px,12vw,172px);font-stretch:78%;font-weight:800;line-height
 .res{font:14px/1.55 var(--mono);margin-top:12px;padding:12px 14px;background:#113f35;border-left:4px solid #4d7a6c;min-height:46px;overflow-wrap:anywhere}
 .res.ok{border-color:#5fd39a}.res.bad{border-color:#ff8f70}
 
+.rest{display:grid;grid-template-columns:.5fr .5fr 1.5275fr;gap:16px;margin-top:28px}
+.rest img{border-radius:10px;width:100%}
+
 /* Projects */
 .h{padding-block:clamp(56px,8vw,110px) 34px}
 .h h2{font-size:clamp(38px,5.4vw,72px);font-stretch:85%}
@@ -150,6 +153,7 @@ footer small{display:block;margin-top:60px;color:#a9c5ba;font-size:14.5px;max-wi
   h1{font-size:min(23.5vw,150px)}
   .intro,.room .wrap,.room.flip .wrap,.cv,.more{grid-template-columns:minmax(0,1fr)}
   .room.flip .txt{order:0}.intro{gap:26px}
+  .rest{grid-template-columns:1fr 1fr}.rest img:last-child{grid-column:1/-1}
   .demo-in{grid-template-columns:minmax(0,1fr)}.ticket{margin:-14px 14px 0}
 }
 @media (max-width:560px){
@@ -198,7 +202,9 @@ footer small{display:block;margin-top:60px;color:#a9c5ba;font-size:14.5px;max-wi
           <div class="res" id="res">Response will appear here.</div>
         </div>
       </div>
-      <div class="links" style="margin-top:20px"><a href="https://github.com/KobaKiria/RestaurantSaaS">RestaurantSaaS on GitHub</a><span style="color:#b9d1c8">C# and ASP.NET Core Web API on .NET 8, Clean Architecture, Dapper, SQL Server, FluentValidation, xUnit. In progress.</span></div>
+      <div class="links" style="margin-top:20px"><a href="https://github.com/KobaKiria/RestaurantSaaS">RestaurantSaaS on GitHub</a><span style="color:#b9d1c8">Back end: C#, ASP.NET Core on .NET 8, Dapper, SQL Server. Front end: React, Vite, Tailwind CSS. In progress.</span></div>
+      <div class="rest"><img src="assets/rest-menu.webp" width="560" height="1120" alt="Guest's phone: menu with dishes and prices" loading="lazy"><img src="assets/rest-cart.webp" width="560" height="1120" alt="Guest's phone: cart with service fee and total" loading="lazy"><img src="assets/rest-kitchen.webp" width="1500" height="982" alt="Kitchen screen with three orders and their tables" loading="lazy"></div>
+      <p class="hint" style="color:#b9d1c8">The front end, also in this repository: the guest's menu and cart, and the kitchen screen in Georgian for the staff.</p>
     </section>
   </div>
 </header>
@@ -304,7 +310,10 @@ footer small{display:block;margin-top:60px;color:#a9c5ba;font-size:14.5px;max-wi
     </ul></section>
 
   <section class="cv"><h3>Technical skills</h3>
-    <dl><dt>Backend</dt><dd>C#, .NET 8, ASP.NET Core, ASP.NET MVC, Web API, REST, LINQ</dd><dt>Architecture</dt><dd>Clean Architecture, dependency injection, FluentValidation, AutoMapper, Swagger / OpenAPI</dd><dt>Databases</dt><dd>MS SQL Server, T-SQL, stored procedures, Dapper, Entity Framework</dd><dt>Frontend</dt><dd>JavaScript, jQuery, AJAX, HTML, CSS</dd><dt>Tools</dt><dd>Git, Azure DevOps, xUnit, pull-request reviews, Scrum</dd><dt>Also</dt><dd>Python, AI APIs (Google Gemini, Whisper), Flutter and Dart (basic)</dd></dl></section>
+    <dl><dt>Backend</dt><dd>C#, .NET 8, ASP.NET Core, ASP.NET MVC, Web API, REST, LINQ</dd><dt>Architecture</dt><dd>Clean Architecture, dependency injection, FluentValidation, AutoMapper, Swagger / OpenAPI</dd><dt>Databases</dt><dd>MS SQL Server, T-SQL, stored procedures, Dapper, Entity Framework</dd><dt>Frontend</dt><dd>React, JavaScript, Vite, Tailwind CSS, jQuery, AJAX, HTML, CSS</dd><dt>Tools</dt><dd>Git, Azure DevOps, xUnit, pull-request reviews, Scrum</dd><dt>AI</dt><dd>Claude Code, Gemini API, Whisper, prompt design, structured JSON output</dd><dt>Also</dt><dd>Python, Flutter and Dart (basic)</dd></dl></section>
+
+  <section class="cv"><h3>How I use AI</h3>
+    <ul class="plain"><li><strong>In products.</strong><span>My dubbing tool sends Gemini the audio and the transcript and gets JSON back in a fixed schema. The code checks that every line is there, and retries or switches the model when an answer fails.</span></li><li><strong>In development.</strong><span>I use Claude Code for reviews, tests, refactoring and documentation. In RestaurantSaaS, a review found that the order total came from the guest's browser. Now the server calculates it, and unit tests cover the rule.</span></li><li><strong>With checks.</strong><span>What AI produces has to pass a build, tests and a run of the real app before I publish it.</span></li></ul></section>
 
   <section class="cv"><h3>Education</h3>
     <ul class="plain"><li><strong>B.Sc. in Applied Arts and Sciences, major Computer Engineering</strong><span>San Diego State University (Georgia campus), Tbilisi, 2019 to 2023</span></li><li><strong>Bachelor of Informatics and Management Systems</strong><span>Georgian Technical University, Tbilisi, 2019 to 2023</span></li><li><strong>Certificates</strong><span>Foundational C# with Microsoft (freeCodeCamp and Microsoft); C# with .NET Core 9 and MS SQL (Udemy)</span></li></ul></section>
@@ -336,6 +345,21 @@ const $ = s => document.querySelector(s), el = (t, p, ...k) => { const n = Objec
 
 /* 0. English is in the page; German comes from this list, looked up by the English text */
 const DE = {
+  "Back end: C#, ASP.NET Core on .NET 8, Dapper, SQL Server. Front end: React, Vite, Tailwind CSS. In progress.": "Backend: C#, ASP.NET Core auf .NET 8, Dapper, SQL Server. Frontend: React, Vite, Tailwind CSS. In Arbeit.",
+  "The front end, also in this repository: the guest's menu and cart, and the kitchen screen in Georgian for the staff.": "Das Frontend, ebenfalls in diesem Repository: Speisekarte und Warenkorb für Gäste und die Küchenansicht, für das Personal auf Georgisch.",
+  "Guest's phone: menu with dishes and prices": "Handy des Gastes: Speisekarte mit Gerichten und Preisen",
+  "Guest's phone: cart with service fee and total": "Handy des Gastes: Warenkorb mit Servicegebühr und Summe",
+  "Kitchen screen with three orders and their tables": "Küchenansicht mit drei Bestellungen und ihren Tischen",
+  "How I use AI": "Wie ich KI einsetze",
+  "Claude Code, Gemini API, Whisper, prompt design, structured JSON output": "Claude Code, Gemini API, Whisper, Prompt-Design, strukturierte JSON-Ausgabe",
+  "AI": "KI",
+  "Python, Flutter and Dart (basic)": "Python, Flutter und Dart (Grundkenntnisse)",
+  "In products.": "In Produkten.",
+  "My dubbing tool sends Gemini the audio and the transcript and gets JSON back in a fixed schema. The code checks that every line is there, and retries or switches the model when an answer fails.": "Mein Synchronisationsprogramm schickt Gemini die Tonspur und das Transkript und bekommt JSON nach einem festen Schema zurück. Der Code prüft, ob jede Zeile da ist, und versucht es bei einem Fehler erneut oder mit einem anderen Modell.",
+  "In development.": "In der Entwicklung.",
+  "I use Claude Code for reviews, tests, refactoring and documentation. In RestaurantSaaS, a review found that the order total came from the guest's browser. Now the server calculates it, and unit tests cover the rule.": "Ich nutze Claude Code für Reviews, Tests, Refactoring und Dokumentation. Bei RestaurantSaaS fiel in einem Review auf, dass die Bestellsumme aus dem Browser des Gastes kam. Jetzt berechnet sie der Server, und Unit-Tests sichern die Regel ab.",
+  "With checks.": "Mit Kontrolle.",
+  "What AI produces has to pass a build, tests and a run of the real app before I publish it.": "Was die KI liefert, muss Build, Tests und einen Lauf der echten App bestehen, bevor ich es veröffentliche.",
   "Skip to projects": "Zu den Projekten springen",
   "Main": "Hauptnavigation",
   "Language": "Sprache",
@@ -369,7 +393,6 @@ const DE = {
   "The stored procedure saves the order and hands its new ID back up.": "Die Stored Procedure speichert die Bestellung und gibt die neue ID zurück.",
   "Stopped at the controller. The database never hears about it.": "Im Controller gestoppt. Die Datenbank bekommt davon nichts mit.",
   "RestaurantSaaS on GitHub": "RestaurantSaaS auf GitHub",
-  "C# and ASP.NET Core Web API on .NET 8, Clean Architecture, Dapper, SQL Server, FluentValidation, xUnit. In progress.": "C# und ASP.NET Core Web API auf .NET 8, Clean Architecture, Dapper, SQL Server, FluentValidation, xUnit. In Arbeit.",
   "More projects, ready to try": "Weitere Projekte zum Ausprobieren",
   "Each one has something you can press, drag or play.": "Bei jedem gibt es etwas zum Drücken, Ziehen oder Abspielen.",
   "PNA Auto dealership": "Autohandel PNA Auto",
@@ -432,7 +455,6 @@ const DE = {
   "Clean Architecture, dependency injection, FluentValidation, AutoMapper, Swagger / OpenAPI": "Clean Architecture, Dependency Injection, FluentValidation, AutoMapper, Swagger / OpenAPI",
   "MS SQL Server, T-SQL, stored procedures, Dapper, Entity Framework": "MS SQL Server, T-SQL, Stored Procedures, Dapper, Entity Framework",
   "Git, Azure DevOps, xUnit, pull-request reviews, Scrum": "Git, Azure DevOps, xUnit, Pull-Request-Reviews, Scrum",
-  "Python, AI APIs (Google Gemini, Whisper), Flutter and Dart (basic)": "Python, KI-APIs (Google Gemini, Whisper), Flutter und Dart (Grundkenntnisse)",
   "Education": "Ausbildung",
   "B.Sc. in Applied Arts and Sciences, major Computer Engineering": "B.Sc. in Applied Arts and Sciences, Schwerpunkt Computer Engineering",
   "San Diego State University (Georgia campus), Tbilisi, 2019 to 2023": "San Diego State University (Campus Georgien), Tiflis, 2019 bis 2023",
